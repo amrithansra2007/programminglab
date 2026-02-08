@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .bg-gallery {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      padding: 10px;
+      filter: blur(5px) brightness(0.65);
+      animation: slowPan 30s linear infinite;
+    }
+
+    .bg-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    @keyframes slowPan {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      text-align: center;
+      width: 92vw;
+      max-width: 420px;
+      margin: auto;
+      animation: floatIn 1s ease;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 2.5rem;
+        max-width: 460px;
+      }
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 0.8rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 1.6rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 768px) {
+      p {
+        font-size: 1.1rem;
+      }
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    @media (min-width: 480px) {
+      .buttons {
+        flex-direction: row;
+      }
+    }
+
+    button {
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 220px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background: #d62839;
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #333;
+      position: relative;
+    }
+
+    #message {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      color: #e63946;
+      display: none;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background photo gallery -->
+  <div class="bg-gallery" id="bgGallery">
+    <!-- Images will go here -->
+  </div>
+  <div class="card">
+    <h1>Hey Nat 👋</h1>
+    <p>I found something and thought of you.</p>
+    <p><strong>Tap a button for me?</strong></p>
+
+    <div class="buttons">
+      <button id="yesBtn">Sure 🙂</button>
+      <button id="noBtn">Nah 😅</button>
+    </div>
+
+    <div id="message">Okay… one more thing 🥺💘<br><strong>Will you be my Valentine?</strong> 🌹</div>
+  </div>
+
+  <script>
+    // ===== ADD YOUR PHOTOS HERE =====
+    const photos = [
+      'IMG_3306.jpg',
+      'IMG_3307.jpg',
+      'IMG_3308.jpg',
+      'IMG_3309.jpg'
+    ];
+
+    const bgGallery = document.getElementById('bgGallery');
+    photos.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      bgGallery.appendChild(img);
+    });
+
+
+    // Confetti setup
+    function launchConfetti() {
+      const duration = 2000;
+      const end = Date.now() + duration;
+      const colors = ['#e63946', '#ffb3c1', '#ff6f91'];
+
+      (function frame() {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.top = '-10px';
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = '50%';
+        confetti.style.opacity = Math.random();
+        confetti.style.zIndex = 9999;
+        document.body.appendChild(confetti);
+
+        const fall = confetti.animate([
+          { transform: 'translateY(0)' },
+          { transform: 'translateY(100vh)' }
+        ], { duration: 2000, easing: 'ease-in' });
+
+        fall.onfinish = () => confetti.remove();
+
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+
+    // Button logic
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const message = document.getElementById('message');
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
